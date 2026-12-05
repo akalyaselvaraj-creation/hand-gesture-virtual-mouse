@@ -1,6 +1,6 @@
 # Hand Gesture Controlled Virtual Mouse
 
-A Python computer-vision project that lets you control basic mouse actions using hand gestures captured through a webcam.
+A Python computer-vision project that controls basic mouse actions using hand gestures captured through a webcam.
 
 ## Features
 
@@ -20,7 +20,7 @@ A Python computer-vision project that lets you control basic mouse actions using
 
 ## How it works
 
-The webcam captures frames and OpenCV converts them to RGB before passing them to MediaPipe Hands. MediaPipe returns 21 hand landmarks. The program uses selected landmark coordinates to calculate finger angles and the distance between the thumb and index-finger region. Fixed thresholds map those measurements to mouse actions.
+OpenCV captures webcam frames and converts them to RGB. MediaPipe Hands detects up to one hand and returns 21 landmarks. The program calculates selected finger angles and the distance between the thumb and index-finger base, then compares those values with fixed thresholds to choose a mouse action.
 
 **Machine-learning clarification:** MediaPipe performs the hand-landmark detection. The gesture-to-action logic in this project is threshold/rule-based; this repository does not train a separate gesture-classification model.
 
@@ -34,7 +34,7 @@ The webcam captures frames and OpenCV converts them to RGB before passing them t
 | Double click | Both angles below 50° and distance above 50 |
 | Screenshot | Both angles below 50° and distance below 50 |
 
-The values are the thresholds used by the current implementation. Gesture reliability can vary with camera position, lighting, hand size, and distance from the camera.
+These are the original implementation's thresholds. Results can vary with camera position, lighting, hand size and distance from the camera.
 
 ## Project structure
 
@@ -49,67 +49,75 @@ hand-gesture-virtual-mouse/
 └── README.md
 ```
 
-## Setup and run
+## Run locally
 
-### 1. Clone the repository
+Python 3.10–3.12 is recommended.
 
-```bash
-git clone https://github.com/akalyaselvaraj-creation/hand-gesture-virtual-mouse.git
-cd hand-gesture-virtual-mouse
-```
+1. Clone the repository:
 
-### 2. Create and activate a virtual environment (recommended)
+   ```bash
+   git clone https://github.com/akalyaselvaraj-creation/hand-gesture-virtual-mouse.git
+   cd hand-gesture-virtual-mouse
+   ```
 
-Windows:
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
+2. Create and activate a virtual environment (recommended).
 
-macOS / Linux:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+   Windows:
+   ```bash
+   python -m venv .venv
+   .venv\\Scripts\\activate
+   ```
 
-### 3. Install dependencies
+   macOS / Linux:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+3. Install dependencies:
 
-### 4. Run
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-python main.py
-```
+4. Start the application:
 
-Allow webcam access if prompted. Press **q** while the webcam window is focused to quit.
+   ```bash
+   python main.py
+   ```
 
-## Notebook
+Allow webcam access if prompted. Press **q** while the OpenCV preview window is focused to stop the application.
 
-Open the original Jupyter notebook in Google Colab:
+## Jupyter Notebook
 
-[Open hand_gesture_virtual_mouse.ipynb in Google Colab](https://colab.research.google.com/github/akalyaselvaraj-creation/hand-gesture-virtual-mouse/blob/main/notebooks/hand_gesture_virtual_mouse.ipynb)
+The notebook is available at [notebooks/hand_gesture_virtual_mouse.ipynb](notebooks/hand_gesture_virtual_mouse.ipynb).
 
-**Important:** Colab is useful for viewing and studying the notebook, but a hosted Colab runtime generally cannot control your personal computer's local mouse or directly access its webcam like a local desktop process. For the full live mouse-control experience, run the project locally.
+[Open it in Google Colab](https://colab.research.google.com/github/akalyaselvaraj-creation/hand-gesture-virtual-mouse/blob/main/notebooks/hand_gesture_virtual_mouse.ipynb).
+
+The notebook includes the helper functions and a small calculation test. The complete live webcam/mouse-control portion requires a local desktop session. A hosted Colab runtime generally cannot control your personal computer's mouse or directly access its local webcam.
+
+To run locally:
+1. Download or clone the repository.
+2. Open the notebook from the repository's `notebooks` folder in Jupyter.
+3. Run the cells from top to bottom.
+4. Run the final webcam cell only when you are ready for the program to move/click the mouse.
 
 ## Notes and limitations
 
-- A webcam and a graphical desktop session are required.
-- The project controls the computer's mouse. Keep your hand away from the camera or stop the program if pointer movement becomes unexpected.
+- A webcam and graphical desktop session are required for the live demo.
+- This program can move and click the actual mouse. Keep your hand away from the camera or stop the program if movement becomes unexpected.
 - Operating-system permissions may be required for accessibility/input control and screenshots.
-- The current implementation uses fixed thresholds and may need calibration for different users and environments.
+- The current gesture logic uses fixed thresholds and may need calibration.
 - This is an educational prototype, not an accessibility-certified input device.
 
 ## Future improvements
 
-- Add gesture calibration and smoothing to reduce pointer jitter.
-- Add a pause/resume gesture and an emergency stop.
-- Separate gesture detection, input control, and webcam handling into modules.
-- Evaluate gesture accuracy across different lighting and camera conditions.
-- Add automated tests for angle, distance, and gesture decision logic.
+- Add gesture calibration and pointer smoothing.
+- Add a pause/resume gesture and emergency stop.
+- Separate webcam capture, gesture recognition and mouse control into modules.
+- Evaluate accuracy across different lighting and camera conditions.
+- Add automated tests for gesture decisions.
 
 ## License
 
-This project is shared under the MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
