@@ -1,123 +1,120 @@
 # Hand Gesture Controlled Virtual Mouse
 
-A Python computer-vision project that controls basic mouse actions using hand gestures captured through a webcam.
+A Python computer-vision project that uses webcam-based hand tracking to perform basic desktop mouse actions through hand gestures.
 
 ## Features
 
-- Move the mouse pointer using the index finger
-- Perform left-click and right-click gestures
-- Perform a double-click gesture
-- Capture a screenshot using a hand gesture
-- Visualize detected hand landmarks in the webcam window
-
-## Technology stack
-
-- Python
-- OpenCV — webcam capture and image processing
-- MediaPipe Hands — hand landmark detection
-- NumPy — angle and distance calculations
-- PyAutoGUI and pynput — desktop mouse and screenshot actions
+- Move the mouse pointer using the index-finger tip.
+- Trigger left-click and right-click actions.
+- Trigger a double-click.
+- Capture a screenshot with a hand gesture.
+- Display detected hand landmarks in the webcam preview.
 
 ## How it works
 
-OpenCV captures webcam frames and converts them to RGB. MediaPipe Hands detects up to one hand and returns 21 landmarks. The program calculates selected finger angles and the distance between the thumb and index-finger base, then compares those values with fixed thresholds to choose a mouse action.
+1. OpenCV captures frames from the computer's webcam and prepares them for processing.
+2. MediaPipe Hands detects one hand and provides its 21 landmark coordinates.
+3. NumPy-based helper functions calculate finger angles and distances.
+4. The notebook compares these measurements with fixed thresholds to select a mouse action.
+5. PyAutoGUI and pynput perform desktop actions such as pointer movement, clicking and screenshots.
 
-**Machine-learning clarification:** MediaPipe performs the hand-landmark detection. The gesture-to-action logic in this project is threshold/rule-based; this repository does not train a separate gesture-classification model.
+**AI/ML note:** MediaPipe provides the hand-landmark detection model. The gesture-to-action decisions in this project are rule-based and use angle/distance thresholds; this project does not train a separate gesture-classification model.
 
-## Gesture controls
+## Gesture actions
 
-| Action | Gesture condition in the source code |
+| Action | Condition used in the notebook |
 |---|---|
 | Pointer movement | Thumb-to-index-base distance below 50 and index-finger angle above 90° |
-| Left click | Index angle below 50°, middle angle above 90°, distance above 50 |
-| Right click | Middle angle below 50°, index angle above 90°, distance above 50 |
-| Double click | Both angles below 50° and distance above 50 |
-| Screenshot | Both angles below 50° and distance below 50 |
+| Left click | Index-finger angle below 50°, middle-finger angle above 90°, and distance above 50 |
+| Right click | Middle-finger angle below 50°, index-finger angle above 90°, and distance above 50 |
+| Double click | Both finger angles below 50° and distance above 50 |
+| Screenshot | Both finger angles below 50° and distance below 50 |
 
-These are the original implementation's thresholds. Results can vary with camera position, lighting, hand size and distance from the camera.
+These are the thresholds currently written in the notebook. Gesture recognition can vary with lighting, camera placement and hand position.
 
-## Project structure
+## Repository structure
 
 ```text
 hand-gesture-virtual-mouse/
-├── main.py
-├── util.py
-├── requirements.txt
 ├── notebooks/
-│   └── hand_gesture_virtual_mouse.ipynb
-├── .gitignore
-└── README.md
+│   ├── main.ipynb
+│   └── util.ipynb
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
 
-## Run locally
+## Tech stack
 
-Python 3.10–3.12 is recommended.
+- Python
+- OpenCV
+- MediaPipe
+- NumPy
+- PyAutoGUI
+- pynput
+- Jupyter Notebook
 
-1. Clone the repository:
+## Setup
+
+Python 3.10–3.12 is a suggested starting point. MediaPipe version compatibility can depend on the Python version and operating system.
+
+1. Clone this repository:
 
    ```bash
    git clone https://github.com/akalyaselvaraj-creation/hand-gesture-virtual-mouse.git
    cd hand-gesture-virtual-mouse
    ```
 
-2. Create and activate a virtual environment (recommended).
+2. (Recommended) Create and activate a virtual environment:
 
-   Windows:
+   **Windows**
    ```bash
    python -m venv .venv
    .venv\\Scripts\\activate
    ```
 
-   macOS / Linux:
+   **macOS / Linux**
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    ```
 
-3. Install dependencies:
+3. Install the dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Start the application:
+4. Launch Jupyter:
 
    ```bash
-   python main.py
+   jupyter notebook
    ```
 
-Allow webcam access if prompted. Press **q** while the OpenCV preview window is focused to stop the application.
+5. Open `notebooks/main.ipynb` and run its cells in order. Review the code before running the live webcam section.
 
-## Jupyter Notebook
+## Notebooks
 
-The notebook is available at [notebooks/hand_gesture_virtual_mouse.ipynb](notebooks/hand_gesture_virtual_mouse.ipynb).
+- [main.ipynb — hand tracking and virtual mouse](notebooks/main.ipynb)
+- [util.ipynb — angle and distance helper functions](notebooks/util.ipynb)
 
-[Open it in Google Colab](https://colab.research.google.com/github/akalyaselvaraj-creation/hand-gesture-virtual-mouse/blob/main/notebooks/hand_gesture_virtual_mouse.ipynb).
+The main notebook currently contains `import util`. A Jupyter notebook named `util.ipynb` is not automatically importable as a Python module named `util`. Before running `main.ipynb`, make the helper functions available as `util.py` in the notebook's working directory, or adapt the main notebook to define/use those helpers directly. The repository intentionally documents the files as they currently exist rather than claiming this import step is already resolved.
 
-The notebook includes the helper functions and a small calculation test. The complete live webcam/mouse-control portion requires a local desktop session. A hosted Colab runtime generally cannot control your personal computer's mouse or directly access its local webcam.
+## Important notes
 
-To run locally:
-1. Download or clone the repository.
-2. Open the notebook from the repository's `notebooks` folder in Jupyter.
-3. Run the cells from top to bottom.
-4. Run the final webcam cell only when you are ready for the program to move/click the mouse.
-
-## Notes and limitations
-
-- A webcam and graphical desktop session are required for the live demo.
-- This program can move and click the actual mouse. Keep your hand away from the camera or stop the program if movement becomes unexpected.
-- Operating-system permissions may be required for accessibility/input control and screenshots.
-- The current gesture logic uses fixed thresholds and may need calibration.
-- This is an educational prototype, not an accessibility-certified input device.
+- A webcam and a local graphical desktop session are required for live mouse control.
+- The program can move and click your real mouse and save screenshots. Close other work and test carefully.
+- Stop the webcam loop with **q** when the preview window is focused.
+- Operating-system permissions may be needed for camera, accessibility/input control and screenshots.
+- Hosted notebook services such as Google Colab generally cannot control your personal computer's mouse directly.
 
 ## Future improvements
 
-- Add gesture calibration and pointer smoothing.
-- Add a pause/resume gesture and emergency stop.
-- Separate webcam capture, gesture recognition and mouse control into modules.
-- Evaluate accuracy across different lighting and camera conditions.
-- Add automated tests for gesture decisions.
+- Make the notebook self-contained by removing the external `util` module dependency.
+- Add pointer smoothing, gesture calibration and a pause/emergency-stop gesture.
+- Add tests for gesture conditions and evaluate performance in different lighting conditions.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+This project is released under the MIT License. See [LICENSE](LICENSE).
