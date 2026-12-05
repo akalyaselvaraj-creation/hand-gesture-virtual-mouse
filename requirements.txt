@@ -1,6 +1,7 @@
 opencv-python
 mediapipe
-PyAutoGUI
 numpy
+PyAutoGUI
 pynput
 Pillow
+jupyter
